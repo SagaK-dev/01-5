@@ -31,12 +31,12 @@
  #game.playing .preview{width:40px;margin:2px auto 0}
  #game.playing .side{gap:3px}
 }
-</style></head><body><main id="game"><header><p class="eyebrow">ORBIT BLOCKS</p><h1>軌道ブロック</h1><p class="intro">7種類の四連ブロックを積み、横一列をそろえて消そう。</p></header>
+#boardDetails{width:min(calc(100% - 24px),520px);max-height:calc(100dvh - 24px);padding:14px;background:#182842;color:#f2f5ff;border:1px solid #7895be;border-radius:12px;overflow:auto}#boardDetails::backdrop{background:#0a1020cc}#boardDetails h2{font-size:1.3rem;margin:0 0 8px}#boardDetailsGuide{font-size:.85rem;color:#c2d1ee;margin:0 0 8px}#boardDescription{max-height:55dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#10192e;padding:8px;font: .85rem/1.5 system-ui,sans-serif;color:#f2f5ff;border-radius:8px}#closeDetails{width:100%;margin-top:4px}</style></head><body><main id="game"><header><p class="eyebrow">ORBIT BLOCKS</p><h1>軌道ブロック</h1><p class="intro">7種類の四連ブロックを積み、横一列をそろえて消そう。</p></header>
 <div class="layout"><div id="board" class="board" role="img" aria-label="落ち物パズルの盤面" tabindex="0"></div><aside class="side"><div class="box"><small>スコア</small><strong id="score">0</strong></div><div class="box"><small>ベスト</small><strong id="best">0</strong></div><div class="box"><small>消した列</small><strong id="lines">0</strong></div><div class="box"><small>レベル</small><strong id="level">1</strong></div><div class="box"><small>次の星片</small><div class="preview" id="preview" role="img" aria-label="次の形"></div></div><div class="box"><small>ホールド</small><div class="preview" id="held" role="img" aria-label="ホールドなし"></div></div></aside></div>
 <div id="status" class="status" role="status" aria-live="polite">準備完了</div>
-<div class="controls" aria-label="操作"><button data-action="left" aria-label="左へ">← 左</button><button data-action="rotate" aria-label="右回転">↻ 回転</button><button data-action="right" aria-label="右へ">右 →</button><button data-action="down" aria-label="一段落下">↓ 下降</button><button data-action="drop" class="special" aria-label="一気に落下">即落下</button><button data-action="hold" aria-label="ホールド">交換 C</button><button data-action="pause" id="pauseControl">一時停止</button></div>
+<div class="controls" aria-label="操作"><button data-action="left" aria-label="左へ">← 左</button><button data-action="rotate" aria-label="右回転">↻ 回転</button><button data-action="right" aria-label="右へ">右 →</button><button data-action="down" aria-label="一段落下">↓ 下降</button><button data-action="drop" class="special" aria-label="一気に落下">即落下</button><button data-action="hold" aria-label="ホールド">交換 C</button><button data-action="pause" id="pauseControl">一時停止</button><button id="inspect" type="button" aria-haspopup="dialog">盤面の状態</button></div>
 <div class="actions"><button id="restart" class="special">ゲーム開始／再開</button></div>
-<p class="help">PC：← → 移動、↑ / X 回転、↓ 下降、Space 即落下、C / Shift ホールド、P 停止。スマホ：画面のボタン。輪郭は落下位置の目安です。<br>7種類を一組ずつランダムに出現させます。ホールドは配置するまで1回。</p></main>
+<p class="help">PC：← → 移動、↑ / X 回転、↓ 下降、Space 即落下、C / Shift ホールド、P 停止。スマホ：画面のボタン。輪郭は落下位置の目安です。「盤面の状態」で座標と固定ブロックを文字で確認できます。<br>7種類を一組ずつランダムに出現させます。ホールドは配置するまで1回。</p><dialog id="boardDetails" aria-labelledby="boardDetailsTitle"><h2 id="boardDetailsTitle">盤面の状態</h2><p id="boardDetailsGuide">列は左から1〜10、行は上から1〜20。落下中と着地予定の座標を表示します。確認中はゲームを一時停止し、閉じた後に再開できます。</p><pre id="boardDescription" tabindex="0" aria-label="盤面の詳細"></pre><button id="closeDetails" type="button">閉じる</button></dialog></main>
 <script>
 'use strict';
 const W=10,H=20;
@@ -50,7 +50,7 @@ function place(grid,piece){let overflow=false;piece.shape.forEach((row,y)=>row.f
 function makePiece(index){const shape=SHAPES[index].map(row=>row.slice());return {shape,index,color:index+1,x:Math.floor((W-shape[0].length)/2),y:0};}
 function dropLocation(grid,piece){let y=piece.y;while(!collides(grid,{...piece,y:y+1}))y++;return y;}
 function rotateCandidate(grid,piece){const shape=rotate(piece.shape);for(const [dx,dy] of [[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1]]){const candidate={...piece,shape,x:piece.x+dx,y:piece.y+dy};if(!collides(grid,candidate))return candidate;}return piece;}
-const boardEl=document.getElementById('board'), previewEl=document.getElementById('preview'), heldEl=document.getElementById('held'), scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),linesEl=document.getElementById('lines'),levelEl=document.getElementById('level'),statusEl=document.getElementById('status'),pauseBtn=document.getElementById('pauseControl'),restartBtn=document.getElementById('restart');
+const boardEl=document.getElementById('board'), previewEl=document.getElementById('preview'), heldEl=document.getElementById('held'), scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),linesEl=document.getElementById('lines'),levelEl=document.getElementById('level'),statusEl=document.getElementById('status'),pauseBtn=document.getElementById('pauseControl'),restartBtn=document.getElementById('restart'),inspectDialog=document.getElementById('boardDetails'),inspectButton=document.getElementById('inspect'),descriptionEl=document.getElementById('boardDescription');
 const cells=Array.from({length:W*H},()=>{let el=document.createElement('div');el.className='pixel';el.setAttribute('aria-hidden','true');boardEl.append(el);return el;});const previewCells=Array.from({length:16},()=>{let el=document.createElement('div');el.className='pixel next';el.setAttribute('aria-hidden','true');previewEl.append(el);return el;});
 const heldCells=Array.from({length:16},()=>{let el=document.createElement('div');el.className='pixel next';el.setAttribute('aria-hidden','true');heldEl.append(el);return el;});
 let grid=createBoard(),piece=null,nextIndex=0,heldIndex=null,canHold=true,bag=[],score=0,lines=0,level=1,started=false,paused=false,ended=false,timer=null,best=0;
@@ -70,6 +70,22 @@ function render(){
  pauseBtn.textContent=paused?'再開':'一時停止';pauseBtn.disabled=!started||ended;document.querySelectorAll('[data-action]:not([data-action="pause"])').forEach(el=>el.disabled=!started||paused||ended||(el.dataset.action==='hold'&&!canHold));
  restartBtn.textContent=started?'新しいゲーム':'ゲーム開始';
 }
+function describeBoard(){
+ const columnHeights=Array.from({length:W},(_,x)=>{const top=grid.findIndex(row=>row[x]!==0);return top<0?0:H-top;});
+ const linesOut=['スコア '+score+'、消去列 '+lines+'、レベル '+level+'。','ゲーム状態：'+(ended?'終了':!started?'開始前':paused?'一時停止':'プレイ中')+'。','列の積み上がり高さ：'+columnHeights.map((v,i)=>(i+1)+'列 '+v+'マス').join('、')+'。'];
+ if(piece&&started&&!ended){const coordAt=y=>piece.shape.flatMap((row,dy)=>row.flatMap((filled,dx)=>filled?[(piece.x+dx+1)+'列 '+(y+dy+1)+'行']:[])).join('、');linesOut.push('落下中：'+shapeNames[piece.index]+'。位置 '+coordAt(piece.y)+'。','着地予定：'+coordAt(dropLocation(grid,piece))+'。');}
+ linesOut.push('固定ブロックの位置（上から）：');
+ grid.forEach((row,y)=>{const occupied=row.flatMap((v,x)=>v?[String(x+1)]:[]);linesOut.push((y+1)+'行：'+(occupied.length?'固定 '+occupied.join('、')+'列':'空き')+'。');});
+ return linesOut.join('\n');
+}
+function inspectBoard(){
+ if(started&&!paused&&!ended)action('pause');
+ descriptionEl.textContent=describeBoard();
+ if(!inspectDialog.open)inspectDialog.showModal();
+ descriptionEl.focus();
+}
+inspectButton.addEventListener('click',inspectBoard);
+document.getElementById('closeDetails').addEventListener('click',()=>inspectDialog.close());
 function end(){ended=true;stopTimer();record();statusEl.textContent='ゲーム終了！ スコア '+score+'。新しいゲームで再挑戦。';render();}
 function spawn(){piece=makePiece(nextIndex);nextIndex=nextShape();canHold=true;if(collides(grid,piece)){end();return false;}return true;}
 function restart(){stopTimer();grid=createBoard();bag=[];heldIndex=null;canHold=true;document.getElementById('game').classList.add('playing');score=0;lines=0;level=1;started=true;paused=false;ended=false;nextIndex=nextShape();spawn();statusEl.textContent='横一列を完成させよう';render();boardEl.focus();schedule();}
@@ -84,6 +100,6 @@ function action(name){if(name==='pause'){if(!started||ended)return;paused=!pause
 }
 document.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>action(el.dataset.action)));restartBtn.addEventListener('click',restart);
 const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rotate',ArrowDown:'down',x:'rotate',' ':'drop',p:'pause',c:'hold',Shift:'hold'};
-document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target?.matches('input,textarea,select'))return;const name=keys[e.key]||keys[e.key.toLowerCase()];if(!name)return;if(e.key===' '&&e.target?.matches('button'))return;e.preventDefault();if(e.repeat&&(name==='rotate'||name==='drop'||name==='pause'||name==='hold'))return;action(name);});
+document.addEventListener('keydown',e=>{if(inspectDialog.open)return;if(e.altKey||e.ctrlKey||e.metaKey||e.target?.matches('input,textarea,select'))return;const name=keys[e.key]||keys[e.key.toLowerCase()];if(!name)return;if(e.key===' '&&e.target?.matches('button'))return;e.preventDefault();if(e.repeat&&(name==='rotate'||name==='drop'||name==='pause'||name==='hold'))return;action(name);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused&&!ended)action('pause');});nextIndex=nextShape();render();
 </script></body></html>
