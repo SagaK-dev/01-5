@@ -1,18 +1,47 @@
 <!doctype html><html lang="ja"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14213d"><title>軌道ブロック | 落ち物パズル</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14213d"><title>軌道ブロック | 7種の落ち物パズル</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#2d4164,#111c34 65%);color:#f2f5ff;min-height:100vh;font:16px/1.5 system-ui,sans-serif}main{width:min(100%,650px);margin:auto;padding:16px}h1{margin:0;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15}.eyebrow{font-size:.72rem;letter-spacing:.18em;color:#9ce4ff;font-weight:800;margin:0 0 3px}.intro{font-size:.87rem;color:#c2d1ee;margin:4px 0 12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:start;max-width:480px;margin:auto}.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));background:#10192e;border:2px solid #526a91;padding:4px;gap:2px;aspect-ratio:10/18;border-radius:10px;touch-action:none;width:100%;user-select:none}.pixel{min-width:0;min-height:0;background:#1d2e4a;border-radius:2px}.pixel[data-color="1"]{background:#7cdbe9}.pixel[data-color="2"]{background:#ffcb7a}.pixel[data-color="3"]{background:#afa4ff}.pixel[data-color="4"]{background:#8be0a3}.pixel[data-color="5"]{background:#fb91a2}.pixel[data-color="6"]{background:#e6e982}.pixel[data-color="7"]{background:#70aafa}.pixel[data-color="8"]{background:#f2a8e3}.pixel[data-color="9"]{background:#b7bcd7}.pixel.ghost{background:transparent;border:1px dashed #647b9d}.side{display:grid;gap:6px}.box{padding:7px;background:#243654;border:1px solid #526a91;border-radius:9px}.box small{display:block;color:#c0d2f2;font-size:.7rem}.box strong{display:block;font-size:1.28rem}.preview{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;aspect-ratio:1}.next{background:#10192e}.status{font-size:.88rem;color:#9ce4ff;min-height:3em;margin:10px auto 4px;max-width:480px;font-weight:600}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:480px;margin:auto}button{font:bold .87rem system-ui,sans-serif;color:#f2f5ff;background:#304a73;border:1px solid #7895be;border-radius:8px;padding:8px 4px;min-height:45px;cursor:pointer;touch-action:manipulation}button:hover{background:#415d87}button:focus-visible,.board:focus-visible{outline:3px solid #f8d785;outline-offset:2px}button:disabled{opacity:.55;cursor:default}.special{background:#9ce4ff;color:#12213a;border-color:#9ce4ff}.actions{display:flex;gap:7px;max-width:480px;margin:8px auto}.actions button{flex:1}.help{font-size:.77rem;max-width:480px;margin:10px auto;color:#c2d1ee}.layout .box:first-child strong{color:#9ce4ff}@media(max-width:370px){main{padding:10px}.layout{grid-template-columns:minmax(0,1fr) 96px;gap:6px}.box{padding:5px}.board{gap:1px;padding:3px}.controls{gap:5px}button{font-size:.77rem}}@media(max-height:720px) and (min-width:450px){.layout{max-width:400px;grid-template-columns:minmax(0,1fr) 110px}.controls,.actions,.status,.help{max-width:400px}}
-</style></head><body><main><p class="eyebrow">ORBIT BLOCKS</p><h1>軌道ブロック</h1><p class="intro">小さな星片を積み、横一列をつなげて消そう。落下速度は段階的に上がります。</p>
-<div class="layout"><div id="board" class="board" role="img" aria-label="落ち物パズルの盤面" tabindex="0"></div><aside class="side"><div class="box"><small>スコア</small><strong id="score">0</strong></div><div class="box"><small>ベスト</small><strong id="best">0</strong></div><div class="box"><small>消した列</small><strong id="lines">0</strong></div><div class="box"><small>レベル</small><strong id="level">1</strong></div><div class="box"><small>次の星片</small><div class="preview" id="preview" role="img" aria-label="次の形"></div></div></aside></div>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#2d4164,#111c34 65%);color:#f2f5ff;min-height:100vh;font:16px/1.5 system-ui,sans-serif}main{width:min(100%,650px);margin:auto;padding:16px}h1{margin:0;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15}.eyebrow{font-size:.72rem;letter-spacing:.18em;color:#9ce4ff;font-weight:800;margin:0 0 3px}.intro{font-size:.87rem;color:#c2d1ee;margin:4px 0 12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:start;max-width:480px;margin:auto}.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));background:#10192e;border:2px solid #526a91;padding:4px;gap:2px;aspect-ratio:1/2;grid-template-rows:repeat(20,minmax(0,1fr));border-radius:10px;touch-action:none;width:100%;user-select:none}.pixel{min-width:0;min-height:0;background:#1d2e4a;border-radius:2px}.pixel[data-color="1"]{background:#7cdbe9}.pixel[data-color="2"]{background:#ffcb7a}.pixel[data-color="3"]{background:#afa4ff}.pixel[data-color="4"]{background:#8be0a3}.pixel[data-color="5"]{background:#fb91a2}.pixel[data-color="6"]{background:#e6e982}.pixel[data-color="7"]{background:#70aafa}.pixel[data-color="8"]{background:#f2a8e3}.pixel[data-color="9"]{background:#b7bcd7}.pixel.ghost{background:transparent;border:1px dashed #647b9d}.side{display:grid;gap:6px}.box{padding:7px;background:#243654;border:1px solid #526a91;border-radius:9px}.box small{display:block;color:#c0d2f2;font-size:.7rem}.box strong{display:block;font-size:1.28rem}.preview{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;aspect-ratio:1}.next{background:#10192e}.status{font-size:.88rem;color:#9ce4ff;min-height:3em;margin:10px auto 4px;max-width:480px;font-weight:600}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:480px;margin:auto}button{font:bold .87rem system-ui,sans-serif;color:#f2f5ff;background:#304a73;border:1px solid #7895be;border-radius:8px;padding:8px 4px;min-height:45px;cursor:pointer;touch-action:manipulation}button:hover{background:#415d87}button:focus-visible,.board:focus-visible{outline:3px solid #f8d785;outline-offset:2px}button:disabled{opacity:.55;cursor:default}.special{background:#9ce4ff;color:#12213a;border-color:#9ce4ff}.special:hover{background:#c9f2ff;color:#12213a}.actions{display:flex;gap:7px;max-width:480px;margin:8px auto}.actions button{flex:1}.help{font-size:.77rem;max-width:480px;margin:10px auto;color:#c2d1ee}.layout .box:first-child strong{color:#9ce4ff}@media(max-width:370px){main{padding:10px}.layout{grid-template-columns:minmax(0,1fr) 96px;gap:6px}.box{padding:5px}.board{gap:1px;padding:3px}.controls{gap:5px}button{font-size:.77rem}}@media(max-height:720px) and (min-width:450px){.layout{max-width:400px;grid-template-columns:minmax(0,1fr) 110px}.controls,.actions,.status,.help{max-width:400px}}
+
+/* Compact active layout: keep the board itself within the viewport. */
+#game.playing{padding:8px}
+#game.playing header .eyebrow,#game.playing .intro,#game.playing .help{display:none}
+#game.playing h1{font-size:1.3rem;margin:0 0 4px}
+#game.playing .layout{width:min(100%,calc((100dvh - 184px) * .5 + 100px));grid-template-columns:minmax(0,1fr) 94px;gap:6px;margin:0 auto}
+#game.playing .board{width:100%;aspect-ratio:1/2}
+#game.playing .side{gap:4px}
+#game.playing .box{padding:4px 6px}
+#game.playing .box strong{font-size:1rem;line-height:1.2}
+#game.playing .box small{font-size:.67rem;line-height:1.2}
+#game.playing .preview{width:54px;margin:3px auto 0}
+#game.playing .status{min-height:1.2em;margin:3px auto;font-size:.76rem;line-height:1.25}
+#game.playing .controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#game.playing button{min-height:35px;padding:5px 2px;font-size:.78rem}
+#game.playing .actions{margin:4px auto 0}
+#game.playing .actions button{min-height:32px}
+.pixel{min-width:0;min-height:0}
+@media (orientation:landscape) and (max-height:550px){
+ #game.playing{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.9fr);grid-template-rows:auto auto auto 1fr;gap:4px;align-items:start;padding:6px;height:100dvh}
+ #game.playing .layout{grid-column:1;grid-row:1/5;width:min(100%,calc((100dvh - 12px)*.5 + 76px));grid-template-columns:minmax(0,1fr) 70px;gap:4px;margin:auto}
+ #game.playing header{grid-column:2;grid-row:1}
+ #game.playing .status{grid-column:2;grid-row:2;margin:0}
+ #game.playing .controls{grid-column:2;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0}
+ #game.playing .actions{grid-column:2;grid-row:4;width:100%;margin:0}
+ #game.playing .box{padding:3px 4px}
+ #game.playing .preview{width:40px;margin:2px auto 0}
+ #game.playing .side{gap:3px}
+}
+</style></head><body><main id="game"><header><p class="eyebrow">ORBIT BLOCKS</p><h1>軌道ブロック</h1><p class="intro">7種類の四連ブロックを積み、横一列をそろえて消そう。</p></header>
+<div class="layout"><div id="board" class="board" role="img" aria-label="落ち物パズルの盤面" tabindex="0"></div><aside class="side"><div class="box"><small>スコア</small><strong id="score">0</strong></div><div class="box"><small>ベスト</small><strong id="best">0</strong></div><div class="box"><small>消した列</small><strong id="lines">0</strong></div><div class="box"><small>レベル</small><strong id="level">1</strong></div><div class="box"><small>次の星片</small><div class="preview" id="preview" role="img" aria-label="次の形"></div></div><div class="box"><small>ホールド</small><div class="preview" id="held" role="img" aria-label="ホールドなし"></div></div></aside></div>
 <div id="status" class="status" role="status" aria-live="polite">準備完了</div>
-<div class="controls" aria-label="操作"><button data-action="left" aria-label="左へ">← 左</button><button data-action="rotate" aria-label="右回転">↻ 回転</button><button data-action="right" aria-label="右へ">右 →</button><button data-action="down" aria-label="一段落下">↓ 下降</button><button data-action="drop" class="special" aria-label="一気に落下">即落下</button><button data-action="pause" id="pauseControl">一時停止</button></div>
+<div class="controls" aria-label="操作"><button data-action="left" aria-label="左へ">← 左</button><button data-action="rotate" aria-label="右回転">↻ 回転</button><button data-action="right" aria-label="右へ">右 →</button><button data-action="down" aria-label="一段落下">↓ 下降</button><button data-action="drop" class="special" aria-label="一気に落下">即落下</button><button data-action="hold" aria-label="ホールド">交換 C</button><button data-action="pause" id="pauseControl">一時停止</button></div>
 <div class="actions"><button id="restart" class="special">ゲーム開始／再開</button></div>
-<p class="help">PC：← → 移動、↑ / X 回転、↓ 下降、Space 即落下、P 停止。スマホ：画面のボタン。ゴースト輪郭は落下位置の目安です。<br>星片には3マス型・4マス型・5マス型が混ざります。</p></main>
+<p class="help">PC：← → 移動、↑ / X 回転、↓ 下降、Space 即落下、C / Shift ホールド、P 停止。スマホ：画面のボタン。輪郭は落下位置の目安です。<br>7種類を一組ずつランダムに出現させます。ホールドは配置するまで1回。</p></main>
 <script>
 'use strict';
-const W=10,H=18;
-const SHAPES=[[[1,1,1]],[[1,0],[1,1]],[[1,1,1],[0,1,0]],[[1,1],[1,1]],[[0,1,1],[1,1,0]],[[1,0],[1,0],[1,1]],[[1,1,1,1]],[[0,1,0],[1,1,1],[0,1,0]],[[1,1,1],[1,0,0],[1,0,0]]];
-const shapeNames=['三連','小かぎ','分岐','四角','すべり','大かぎ','直線','十字','星角'];
+const W=10,H=20;
+const SHAPES=[[[1,1,1,1]],[[1,1],[1,1]],[[1,1,1],[0,1,0]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]];
+const shapeNames=['I型','O型','T型','S型','Z型','J型','L型'];
 function createBoard(){return Array.from({length:H},()=>Array(W).fill(0));}
 function rotate(m){return Array.from({length:m[0].length},(_,x)=>Array.from({length:m.length},(_,y)=>m[m.length-1-y][x]));}
 function collides(grid,piece){return piece.shape.some((row,y)=>row.some((v,x)=>{if(!v)return false;let gx=piece.x+x,gy=piece.y+y;return gx<0||gx>=W||gy>=H||(gy>=0&&grid[gy][gx]!==0);}));}
@@ -21,38 +50,40 @@ function place(grid,piece){let overflow=false;piece.shape.forEach((row,y)=>row.f
 function makePiece(index){const shape=SHAPES[index].map(row=>row.slice());return {shape,index,color:index+1,x:Math.floor((W-shape[0].length)/2),y:0};}
 function dropLocation(grid,piece){let y=piece.y;while(!collides(grid,{...piece,y:y+1}))y++;return y;}
 function rotateCandidate(grid,piece){const shape=rotate(piece.shape);for(const [dx,dy] of [[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1]]){const candidate={...piece,shape,x:piece.x+dx,y:piece.y+dy};if(!collides(grid,candidate))return candidate;}return piece;}
-const boardEl=document.getElementById('board'), previewEl=document.getElementById('preview'), scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),linesEl=document.getElementById('lines'),levelEl=document.getElementById('level'),statusEl=document.getElementById('status'),pauseBtn=document.getElementById('pauseControl'),restartBtn=document.getElementById('restart');
+const boardEl=document.getElementById('board'), previewEl=document.getElementById('preview'), heldEl=document.getElementById('held'), scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),linesEl=document.getElementById('lines'),levelEl=document.getElementById('level'),statusEl=document.getElementById('status'),pauseBtn=document.getElementById('pauseControl'),restartBtn=document.getElementById('restart');
 const cells=Array.from({length:W*H},()=>{let el=document.createElement('div');el.className='pixel';el.setAttribute('aria-hidden','true');boardEl.append(el);return el;});const previewCells=Array.from({length:16},()=>{let el=document.createElement('div');el.className='pixel next';el.setAttribute('aria-hidden','true');previewEl.append(el);return el;});
-let grid=createBoard(),piece=null,nextIndex=0,bag=[],score=0,lines=0,level=1,started=false,paused=false,ended=false,timer=null,best=0;
-try{best=Math.max(0,Number(localStorage.getItem('orbit-blocks-best'))||0);}catch{}
+const heldCells=Array.from({length:16},()=>{let el=document.createElement('div');el.className='pixel next';el.setAttribute('aria-hidden','true');heldEl.append(el);return el;});
+let grid=createBoard(),piece=null,nextIndex=0,heldIndex=null,canHold=true,bag=[],score=0,lines=0,level=1,started=false,paused=false,ended=false,timer=null,best=0;
+try{const saved=Number(localStorage.getItem('orbit-blocks-best-v2'));best=Number.isSafeInteger(saved)&&saved>=0?saved:0;}catch{}
 function nextShape(){if(!bag.length){bag=SHAPES.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}}return bag.pop();}
 function interval(){return Math.max(140,850-(level-1)*80);}
 function stopTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
 function schedule(){stopTimer();if(started&&!paused&&!ended)timer=setTimeout(()=>{timer=null;softDrop(false);schedule();},interval());}
-function record(){if(score>best){best=score;try{localStorage.setItem('orbit-blocks-best',String(best));}catch{}}}
+function record(){if(score>best){best=score;try{localStorage.setItem('orbit-blocks-best-v2',String(best));}catch{}}}
 function render(){
  const view=grid.map(row=>row.slice()), ghost=new Set();
  if(piece&&!ended){const gy=dropLocation(grid,piece);piece.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v&&gy+y>=0)ghost.add((gy+y)*W+piece.x+x);}));piece.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v&&piece.y+y>=0)view[piece.y+y][piece.x+x]=piece.color;}));}
  cells.forEach((el,i)=>{const v=view[Math.floor(i/W)][i%W];el.dataset.color=String(v);el.classList.toggle('ghost',v===0&&ghost.has(i));});
  scoreEl.textContent=score;bestEl.textContent=best;linesEl.textContent=lines;levelEl.textContent=level;
  boardEl.setAttribute('aria-label','落ち物パズル。'+lines+'列消去、スコア'+score+'。'+(piece?'現在 '+shapeNames[piece.index]:'待機中'));
- const next=SHAPES[nextIndex];previewCells.forEach((el,i)=>{const y=Math.floor(i/4),x=i%4;el.dataset.color=String(next[y]?.[x]?nextIndex+1:0);});previewEl.setAttribute('aria-label','次 '+shapeNames[nextIndex]);
- pauseBtn.textContent=paused?'再開':'一時停止';pauseBtn.disabled=!started||ended;document.querySelectorAll('[data-action]:not([data-action="pause"])').forEach(el=>el.disabled=!started||paused||ended);
+ const next=SHAPES[nextIndex];previewCells.forEach((el,i)=>{const y=Math.floor(i/4),x=i%4;el.dataset.color=String(next[y]?.[x]?nextIndex+1:0);});previewEl.setAttribute('aria-label','次 '+shapeNames[nextIndex]);const held=heldIndex===null?null:SHAPES[heldIndex];heldCells.forEach((el,i)=>{const y=Math.floor(i/4),x=i%4;el.dataset.color=String(held?.[y]?.[x]?heldIndex+1:0);});heldEl.setAttribute('aria-label',held?'ホールド '+shapeNames[heldIndex]:'ホールドなし');
+ pauseBtn.textContent=paused?'再開':'一時停止';pauseBtn.disabled=!started||ended;document.querySelectorAll('[data-action]:not([data-action="pause"])').forEach(el=>el.disabled=!started||paused||ended||(el.dataset.action==='hold'&&!canHold));
  restartBtn.textContent=started?'新しいゲーム':'ゲーム開始';
 }
 function end(){ended=true;stopTimer();record();statusEl.textContent='ゲーム終了！ スコア '+score+'。新しいゲームで再挑戦。';render();}
-function spawn(){piece=makePiece(nextIndex);nextIndex=nextShape();if(collides(grid,piece)){end();return false;}return true;}
-function restart(){stopTimer();grid=createBoard();bag=[];score=0;lines=0;level=1;started=true;paused=false;ended=false;nextIndex=nextShape();spawn();statusEl.textContent='横一列を完成させよう';render();boardEl.focus();schedule();}
-function lock(){if(!place(grid,piece)){end();return;}const cleared=clearRows(grid);grid=cleared.grid;if(cleared.count){score+=cleared.count*cleared.count*100*level;lines+=cleared.count;level=Math.floor(lines/5)+1;statusEl.textContent=cleared.count+'列消去！';}else statusEl.textContent='星片を配置';record();spawn();render();}
+function spawn(){piece=makePiece(nextIndex);nextIndex=nextShape();canHold=true;if(collides(grid,piece)){end();return false;}return true;}
+function restart(){stopTimer();grid=createBoard();bag=[];heldIndex=null;canHold=true;document.getElementById('game').classList.add('playing');score=0;lines=0;level=1;started=true;paused=false;ended=false;nextIndex=nextShape();spawn();statusEl.textContent='横一列を完成させよう';render();boardEl.focus();schedule();}
+function lock(){if(!place(grid,piece)){end();return;}const cleared=clearRows(grid);grid=cleared.grid;if(cleared.count){score+=cleared.count*cleared.count*100*level;lines+=cleared.count;level=Math.floor(lines/5)+1;statusEl.textContent=cleared.count+'列消去！';}else statusEl.textContent='星片を配置';record();spawn();render();schedule();}
 function softDrop(manual){if(!started||paused||ended)return;const candidate={...piece,y:piece.y+1};if(collides(grid,candidate)){lock();}else{piece=candidate;if(manual){score++;record();}render();}}
-function action(name){if(name==='pause'){if(!started||ended)return;paused=!paused;statusEl.textContent=paused?'一時停止中':'ゲーム再開';render();schedule();return;}if(!started||paused||ended)return;
+function action(name){if(name==='pause'){if(!started||ended)return;paused=!paused;statusEl.textContent=paused?'一時停止中':'ゲーム再開';render();if(!paused)boardEl.focus();schedule();return;}if(!started||paused||ended)return;
+ if(name==='hold'){if(!canHold)return;const previous=piece.index;if(heldIndex===null){heldIndex=previous;if(!spawn())return;}else{piece=makePiece(heldIndex);heldIndex=previous;if(collides(grid,piece)){end();return;}}canHold=false;statusEl.textContent='ホールド';render();schedule();return;}
  if(name==='left'||name==='right'){const p={...piece,x:piece.x+(name==='left'?-1:1)};if(!collides(grid,p))piece=p;render();}
  else if(name==='rotate'){piece=rotateCandidate(grid,piece);render();}
  else if(name==='down'){softDrop(true);}
  else if(name==='drop'){const y=dropLocation(grid,piece);score+=(y-piece.y)*2;piece={...piece,y};record();lock();schedule();}
 }
 document.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>action(el.dataset.action)));restartBtn.addEventListener('click',restart);
-const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rotate',ArrowDown:'down',x:'rotate',' ':'drop',p:'pause'};
-document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target?.matches('input,textarea,select'))return;const name=keys[e.key]||keys[e.key.toLowerCase()];if(!name)return;if(e.key===' '&&e.target?.matches('button'))return;e.preventDefault();if(e.repeat&&(name==='rotate'||name==='drop'||name==='pause'))return;action(name);});
+const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rotate',ArrowDown:'down',x:'rotate',' ':'drop',p:'pause',c:'hold',Shift:'hold'};
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target?.matches('input,textarea,select'))return;const name=keys[e.key]||keys[e.key.toLowerCase()];if(!name)return;if(e.key===' '&&e.target?.matches('button'))return;e.preventDefault();if(e.repeat&&(name==='rotate'||name==='drop'||name==='pause'||name==='hold'))return;action(name);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused&&!ended)action('pause');});nextIndex=nextShape();render();
 </script></body></html>
