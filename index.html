@@ -42,7 +42,7 @@ function render(){
 }
 function end(){ended=true;stopTimer();record();statusEl.textContent='ゲーム終了！ スコア '+score+'。新しいゲームで再挑戦。';render();}
 function spawn(){piece=makePiece(nextIndex);nextIndex=nextShape();if(collides(grid,piece)){end();return false;}return true;}
-function restart(){stopTimer();grid=createBoard();bag=[];score=0;lines=0;level=1;started=true;paused=false;ended=false;nextIndex=nextShape();spawn();statusEl.textContent='横一列を完成させよう';render();schedule();}
+function restart(){stopTimer();grid=createBoard();bag=[];score=0;lines=0;level=1;started=true;paused=false;ended=false;nextIndex=nextShape();spawn();statusEl.textContent='横一列を完成させよう';render();boardEl.focus();schedule();}
 function lock(){if(!place(grid,piece)){end();return;}const cleared=clearRows(grid);grid=cleared.grid;if(cleared.count){score+=cleared.count*cleared.count*100*level;lines+=cleared.count;level=Math.floor(lines/5)+1;statusEl.textContent=cleared.count+'列消去！';}else statusEl.textContent='星片を配置';record();spawn();render();}
 function softDrop(manual){if(!started||paused||ended)return;const candidate={...piece,y:piece.y+1};if(collides(grid,candidate)){lock();}else{piece=candidate;if(manual){score++;record();}render();}}
 function action(name){if(name==='pause'){if(!started||ended)return;paused=!paused;statusEl.textContent=paused?'一時停止中':'ゲーム再開';render();schedule();return;}if(!started||paused||ended)return;
